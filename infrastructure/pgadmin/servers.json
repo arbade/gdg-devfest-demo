@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Restaurant Dev",
+      "Group": "Local",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "restaurant_dev",
+      "Username": "postgres",
+      "SSLMode": "prefer",
+      "PassFile": "/pgadmin4/pgpass"
+    }
+  }
+}

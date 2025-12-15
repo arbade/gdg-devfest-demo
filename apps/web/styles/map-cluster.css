@@ -1,0 +1,78 @@
+/* Custom marker cluster styles */
+.custom-cluster-icon {
+  background: transparent;
+}
+
+.cluster-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.cluster-icon:hover {
+  transform: scale(1.1);
+}
+
+.cluster-icon-small {
+  width: 40px;
+  height: 40px;
+  background: #e85d04;
+  font-size: 14px;
+}
+
+.cluster-icon-medium {
+  width: 50px;
+  height: 50px;
+  background: #dc2626;
+  font-size: 16px;
+}
+
+.cluster-icon-large {
+  width: 60px;
+  height: 60px;
+  background: #7c2d12;
+  font-size: 18px;
+}
+
+/* Leaflet popup customization */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 12px;
+}
+
+.leaflet-popup-tip {
+  background: white;
+}
+
+/* Map container styling */
+.leaflet-container {
+  font-family: inherit;
+}
+
+/* Better touch targets for mobile */
+@media (max-width: 768px) {
+  .cluster-icon-small {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cluster-icon-medium {
+    width: 54px;
+    height: 54px;
+  }
+
+  .cluster-icon-large {
+    width: 64px;
+    height: 64px;
+  }
+}

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Reservation Cancelled</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style type="text/css">
+    /* Reset styles */
+    body, table, td, p, a, li, blockquote {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    table, td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+    }
+
+    /* Base styles - Mobile-responsive (600px max width) */
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background-color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+    }
+
+    .email-header {
+      background-color: #dc2626;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .email-header h1 {
+      color: #ffffff;
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .email-body {
+      padding: 32px 24px;
+    }
+
+    .greeting {
+      color: #111827;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 0 16px 0;
+    }
+
+    .cancellation-notice {
+      background-color: #fef2f2;
+      border: 2px solid #dc2626;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin: 24px 0;
+    }
+
+    .cancellation-label {
+      color: #6b7280;
+      font-size: 14px;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cancellation-status {
+      color: #dc2626;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .details-section {
+      background-color: #f9fafb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+
+    .details-title {
+      color: #111827;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 16px 0;
+    }
+
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .details-table tr {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .details-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .details-table td {
+      padding: 12px 0;
+      vertical-align: top;
+    }
+
+    .details-label {
+      color: #6b7280;
+      font-size: 14px;
+      width: 40%;
+    }
+
+    .details-value {
+      color: #111827;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .btn-container {
+      text-align: center;
+      margin: 32px 0;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff !important;
+      padding: 14px 32px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      margin: 8px;
+    }
+
+    .cancel-reason {
+      margin: 24px 0;
+      padding: 16px;
+      background-color: #fefce8;
+      border-radius: 8px;
+      border-left: 4px solid #eab308;
+    }
+
+    .cancel-reason-title {
+      color: #854d0e;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+    }
+
+    .cancel-reason-text {
+      color: #713f12;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .email-footer {
+      background-color: #f9fafb;
+      padding: 24px;
+      text-align: center;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .footer-text {
+      color: #6b7280;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0 0 8px 0;
+    }
+
+    .footer-links {
+      margin: 16px 0;
+    }
+
+    .footer-links a {
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 12px;
+      margin: 0 8px;
+    }
+
+    .company-address {
+      color: #9ca3af;
+      font-size: 11px;
+      margin: 16px 0 0 0;
+    }
+
+    /* Mobile responsive styles */
+    @media only screen and (max-width: 600px) {
+      .email-container {
+        width: 100% !important;
+      }
+
+      .email-body {
+        padding: 24px 16px !important;
+      }
+
+      .cancellation-status {
+        font-size: 20px !important;
+      }
+
+      .btn-primary {
+        display: block !important;
+        width: 100% !important;
+        margin: 8px 0 !important;
+        box-sizing: border-box;
+      }
+
+      .details-table td {
+        display: block;
+        width: 100%;
+        text-align: left !important;
+      }
+
+      .details-label {
+        padding-bottom: 4px !important;
+      }
+
+      .details-value {
+        padding-top: 0 !important;
+        padding-bottom: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <center style="width: 100%; background-color: #f4f4f5; padding: 20px 0;">
+    <!--[if mso | IE]>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" style="width:600px;">
+    <tr>
+    <td>
+    <![endif]-->
+    <div class="email-container" style="max-width: 600px; margin: 0 auto;">
+
+      <!-- Header -->
+      <div class="email-header">
+        <h1>Reservation Cancelled</h1>
+      </div>
+
+      <!-- Body -->
+      <div class="email-body">
+        <!-- Greeting -->
+        <p class="greeting">
+          Hi {{guestName}},
+        </p>
+        <p class="greeting">
+          Your reservation has been cancelled. We're sorry to see you go.
+        </p>
+
+        <!-- Cancellation Notice -->
+        <div class="cancellation-notice">
+          <p class="cancellation-label">Status</p>
+          <p class="cancellation-status">Cancelled</p>
+        </div>
+
+        <!-- Reservation Details that were cancelled -->
+        <div class="details-section">
+          <p class="details-title">Cancelled Reservation Details</p>
+          <table class="details-table" role="presentation">
+            <tr>
+              <td class="details-label">Restaurant</td>
+              <td class="details-value">{{restaurantName}}</td>
+            </tr>
+            <tr>
+              <td class="details-label">Original Date</td>
+              <td class="details-value">{{formatDate slotStart "MMMM d, yyyy"}}</td>
+            </tr>
+            <tr>
+              <td class="details-label">Original Time</td>
+              <td class="details-value">{{formatDate slotStart "h:mm a"}}</td>
+            </tr>
+          </table>
+        </div>
+
+        {{#if cancelReason}}
+        <!-- Cancellation Reason -->
+        <div class="cancel-reason">
+          <p class="cancel-reason-title">Cancellation Reason</p>
+          <p class="cancel-reason-text">{{cancelReason}}</p>
+        </div>
+        {{/if}}
+
+        <!-- CTA to make new reservation -->
+        <div class="btn-container">
+          <a href="{{appBaseUrl}}" class="btn-primary" target="_blank">Make a New Reservation</a>
+        </div>
+      </div>
+
+      <!-- Footer - Unsubscribe Compliance -->
+      <div class="email-footer">
+        <p class="footer-text">
+          You received this email because you had a reservation with us.
+        </p>
+
+        <!-- Unsubscribe link and notification preferences -->
+        <div class="footer-links">
+          <a href="{{unsubscribeUrl}}">Unsubscribe</a>
+          <span style="color: #d1d5db;">|</span>
+          <a href="{{preferencesUrl}}">Notification Preferences</a>
+        </div>
+
+        <!-- Physical mailing address (CAN-SPAM compliance) -->
+        <p class="company-address">{{companyAddress}}</p>
+
+        <p class="footer-text" style="margin-top: 16px;">
+          &copy; {{currentYear}} Restaurant Reservations. All rights reserved.
+        </p>
+      </div>
+
+    </div>
+    <!--[if mso | IE]>
+    </td>
+    </tr>
+    </table>
+    <![endif]-->
+  </center>
+</body>
+</html>

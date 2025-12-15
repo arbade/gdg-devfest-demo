@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+metadata:
+  name: restaurant-reservation-base
+
+namespace: restaurant-reservation
+
+labels:
+  - includeSelectors: false
+    pairs:
+      app.kubernetes.io/managed-by: kustomize
+
+resources:
+  - namespace.yaml
+  - auth-service/deployment.yaml
+  - auth-service/service.yaml
+  - auth-service/configmap.yaml
+  - auth-service/secret.yaml
+  - auth-service/hpa.yaml
+  - ingress.yaml
+
+commonLabels:
+  app.kubernetes.io/part-of: restaurant-platform

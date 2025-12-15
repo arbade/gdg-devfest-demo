@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Reservation Updated</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style type="text/css">
+    /* Reset styles */
+    body, table, td, p, a, li, blockquote {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    table, td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+    }
+
+    /* Base styles - Mobile-responsive (600px max width) */
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background-color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+    }
+
+    .email-header {
+      background-color: #f59e0b;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .email-header h1 {
+      color: #ffffff;
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .email-body {
+      padding: 32px 24px;
+    }
+
+    .greeting {
+      color: #111827;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 0 16px 0;
+    }
+
+    .confirmation-box {
+      background-color: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin: 24px 0;
+    }
+
+    .confirmation-label {
+      color: #6b7280;
+      font-size: 14px;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .confirmation-code {
+      color: #b45309;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin: 0;
+    }
+
+    .changes-section {
+      background-color: #fef3c7;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+
+    .changes-title {
+      color: #92400e;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 16px 0;
+    }
+
+    .change-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #fde68a;
+    }
+
+    .change-item:last-child {
+      border-bottom: none;
+    }
+
+    .change-field {
+      color: #78350f;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+    }
+
+    .change-values {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .old-value {
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    .arrow {
+      color: #f59e0b;
+      margin: 0 8px;
+      font-weight: bold;
+    }
+
+    .new-value {
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .details-section {
+      background-color: #f9fafb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+
+    .details-title {
+      color: #111827;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 16px 0;
+    }
+
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .details-table tr {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .details-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .details-table td {
+      padding: 12px 0;
+      vertical-align: top;
+    }
+
+    .details-label {
+      color: #6b7280;
+      font-size: 14px;
+      width: 40%;
+    }
+
+    .details-value {
+      color: #111827;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .btn-container {
+      text-align: center;
+      margin: 32px 0;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff !important;
+      padding: 14px 32px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      margin: 8px;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background-color: #e5e7eb;
+      color: #374151 !important;
+      padding: 14px 32px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      margin: 8px;
+    }
+
+    .email-footer {
+      background-color: #f9fafb;
+      padding: 24px;
+      text-align: center;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .footer-text {
+      color: #6b7280;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0 0 8px 0;
+    }
+
+    .footer-links {
+      margin: 16px 0;
+    }
+
+    .footer-links a {
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 12px;
+      margin: 0 8px;
+    }
+
+    .company-address {
+      color: #9ca3af;
+      font-size: 11px;
+      margin: 16px 0 0 0;
+    }
+
+    /* Mobile responsive styles */
+    @media only screen and (max-width: 600px) {
+      .email-container {
+        width: 100% !important;
+      }
+
+      .email-body {
+        padding: 24px 16px !important;
+      }
+
+      .confirmation-code {
+        font-size: 28px !important;
+      }
+
+      .btn-primary, .btn-secondary {
+        display: block !important;
+        width: 100% !important;
+        margin: 8px 0 !important;
+        box-sizing: border-box;
+      }
+
+      .details-table td {
+        display: block;
+        width: 100%;
+        text-align: left !important;
+      }
+
+      .details-label {
+        padding-bottom: 4px !important;
+      }
+
+      .details-value {
+        padding-top: 0 !important;
+        padding-bottom: 12px !important;
+      }
+
+      .change-values {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .arrow {
+        margin: 4px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <center style="width: 100%; background-color: #f4f4f5; padding: 20px 0;">
+    <!--[if mso | IE]>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" style="width:600px;">
+    <tr>
+    <td>
+    <![endif]-->
+    <div class="email-container" style="max-width: 600px; margin: 0 auto;">
+
+      <!-- Header -->
+      <div class="email-header">
+        <h1>Reservation Updated</h1>
+      </div>
+
+      <!-- Body -->
+      <div class="email-body">
+        <!-- Greeting -->
+        <p class="greeting">
+          Hi {{guestName}},
+        </p>
+        <p class="greeting">
+          Your reservation at <strong>{{restaurantName}}</strong> has been updated. See the changes below.
+        </p>
+
+        <!-- Confirmation Code Box -->
+        <div class="confirmation-box">
+          <p class="confirmation-label">Confirmation Code (Unchanged)</p>
+          <p class="confirmation-code">{{confirmationCode}}</p>
+        </div>
+
+        <!-- Changes Section - Story 6.1 AC3 -->
+        {{#if changes.length}}
+        <div class="changes-section">
+          <p class="changes-title">What Changed</p>
+          {{#each changes}}
+          <div class="change-item">
+            <p class="change-field">{{formatFieldName this.field}}</p>
+            <div class="change-values">
+              <span class="old-value">{{formatChangeValue this.field this.oldValue}}</span>
+              <span class="arrow">&rarr;</span>
+              <span class="new-value">{{formatChangeValue this.field this.newValue}}</span>
+            </div>
+          </div>
+          {{/each}}
+        </div>
+        {{/if}}
+
+        <!-- Current Reservation Details -->
+        <div class="details-section">
+          <p class="details-title">Current Reservation Details</p>
+          <table class="details-table" role="presentation">
+            <tr>
+              <td class="details-label">Restaurant</td>
+              <td class="details-value">{{restaurantName}}</td>
+            </tr>
+            <tr>
+              <td class="details-label">Date</td>
+              <td class="details-value">{{formatDate slotStart "MMMM d, yyyy"}}</td>
+            </tr>
+            <tr>
+              <td class="details-label">Time</td>
+              <td class="details-value">{{formatDate slotStart "h:mm a"}}</td>
+            </tr>
+            <tr>
+              <td class="details-label">Party Size</td>
+              <td class="details-value">{{partySize}} {{pluralize partySize "guest" "guests"}}</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- CTAs -->
+        <div class="btn-container">
+          <a href="{{manageReservationUrl}}" class="btn-primary" target="_blank">View Reservation</a>
+          <a href="{{addToCalendarUrl}}" class="btn-secondary" target="_blank">Add to Calendar</a>
+        </div>
+      </div>
+
+      <!-- Footer - Unsubscribe Compliance -->
+      <div class="email-footer">
+        <p class="footer-text">
+          You received this email because you modified your reservation with us.
+        </p>
+
+        <!-- Unsubscribe link and notification preferences -->
+        <div class="footer-links">
+          <a href="{{unsubscribeUrl}}">Unsubscribe</a>
+          <span style="color: #d1d5db;">|</span>
+          <a href="{{preferencesUrl}}">Notification Preferences</a>
+        </div>
+
+        <!-- Physical mailing address (CAN-SPAM compliance) -->
+        <p class="company-address">{{companyAddress}}</p>
+
+        <p class="footer-text" style="margin-top: 16px;">
+          &copy; {{currentYear}} Restaurant Reservations. All rights reserved.
+        </p>
+      </div>
+
+    </div>
+    <!--[if mso | IE]>
+    </td>
+    </tr>
+    </table>
+    <![endif]-->
+  </center>
+</body>
+</html>

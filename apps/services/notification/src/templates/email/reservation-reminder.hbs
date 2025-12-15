@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Reminder: Your reservation tomorrow - {{confirmationCode}}</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style type="text/css">
+    /* Reset styles */
+    body, table, td, p, a, li, blockquote {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    table, td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+    }
+
+    /* Base styles - AC3: Mobile-responsive (600px max width) */
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background-color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+    }
+
+    /* Reminder-specific: Orange/amber theme for urgency */
+    .email-header {
+      background-color: #d97706;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .email-header h1 {
+      color: #ffffff;
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .email-header .subtitle {
+      color: #fef3c7;
+      margin: 8px 0 0 0;
+      font-size: 14px;
+    }
+
+    .email-body {
+      padding: 32px 24px;
+    }
+
+    .greeting {
+      color: #111827;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 0 16px 0;
+    }
+
+    .reminder-box {
+      background-color: #fffbeb;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin: 24px 0;
+    }
+
+    .reminder-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .reminder-text {
+      color: #92400e;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+    }
+
+    .confirmation-code-label {
+      color: #6b7280;
+      font-size: 14px;
+      margin: 16px 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .confirmation-code {
+      color: #d97706;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 4px;
+    }
+
+    .details-section {
+      background-color: #f9fafb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 24px 0;
+    }
+
+    .details-title {
+      color: #111827;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 16px 0;
+    }
+
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .details-table tr {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .details-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .details-table td {
+      padding: 12px 0;
+      vertical-align: top;
+    }
+
+    .details-label {
+      color: #6b7280;
+      font-size: 14px;
+      width: 40%;
+    }
+
+    .details-value {
+      color: #111827;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .btn-container {
+      text-align: center;
+      margin: 32px 0;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #d97706;
+      color: #ffffff !important;
+      padding: 14px 32px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      margin: 8px;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #d97706 !important;
+      padding: 14px 32px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      border: 2px solid #d97706;
+      margin: 8px;
+    }
+
+    .contact-section {
+      margin: 24px 0;
+      padding: 16px;
+      background-color: #f0f9ff;
+      border-radius: 8px;
+      border-left: 4px solid #0284c7;
+    }
+
+    .contact-title {
+      color: #0369a1;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+    }
+
+    .contact-text {
+      color: #0c4a6e;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .email-footer {
+      background-color: #f9fafb;
+      padding: 24px;
+      text-align: center;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .footer-text {
+      color: #6b7280;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0 0 8px 0;
+    }
+
+    /* AC3: Unsubscribe compliance footer */
+    .footer-links {
+      margin: 16px 0;
+    }
+
+    .footer-links a {
+      color: #d97706;
+      text-decoration: none;
+      font-size: 12px;
+      margin: 0 8px;
+    }
+
+    /* Physical mailing address */
+    .company-address {
+      color: #9ca3af;
+      font-size: 11px;
+      margin: 16px 0 0 0;
+    }
+
+    /* Mobile responsive styles */
+    @media only screen and (max-width: 600px) {
+      .email-container {
+        width: 100% !important;
+      }
+
+      .email-body {
+        padding: 24px 16px !important;
+      }
+
+      .confirmation-code {
+        font-size: 24px !important;
+        letter-spacing: 2px !important;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: block !important;
+        width: 100% !important;
+        margin: 8px 0 !important;
+        box-sizing: border-box;
+      }
+
+      .details-table td {
+        display: block;
+        width: 100%;
+        text-align: left !important;
+      }
+
+      .details-label {
+        padding-bottom: 4px !important;
+      }
+
+      .details-value {
+        padding-top: 0 !important;
+        padding-bottom: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <center style="width: 100%; background-color: #f4f4f5; padding: 20px 0;">
+    <!--[if mso | IE]>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" style="width:600px;">
+    <tr>
+    <td>
+    <![endif]-->
+    <div class="email-container" style="max-width: 600px; margin: 0 auto;">
+
+      <!-- Header - AC3: Reminder messaging -->
+      <div class="email-header">
+        <h1>Reminder: Your Reservation Tomorrow</h1>
+        <p class="subtitle">Don't forget your upcoming reservation!</p>
+      </div>
+
+      <!-- Body -->
+      <div class="email-body">
+        <!-- Greeting - AC3: Guest name -->
+        <p class="greeting">
+          Hi {{guestName}},
+        </p>
+        <p class="greeting">
+          This is a friendly reminder about your upcoming reservation tomorrow. We're looking forward to seeing you!
+        </p>
+
+        <!-- Reminder Box with Confirmation Code - AC3: Confirmation code -->
+        <div class="reminder-box">
+          <div class="reminder-icon">&#128197;</div>
+          <p class="reminder-text">Your reservation is tomorrow!</p>
+          <p class="confirmation-code-label">Confirmation Code</p>
+          <p class="confirmation-code">{{confirmationCode}}</p>
+        </div>
+
+        <!-- Reservation Details - AC3: Restaurant name, address, date, time, party size -->
+        <div class="details-section">
+          <p class="details-title">Reservation Details</p>
+          <table class="details-table" role="presentation">
+            <tr>
+              <td class="details-label">Restaurant</td>
+              <td class="details-value">{{restaurantName}}</td>
+            </tr>
+            {{#if restaurantAddress}}
+            <tr>
+              <td class="details-label">Address</td>
+              <td class="details-value">{{restaurantAddress}}</td>
+            </tr>
+            {{/if}}
+            <tr>
+              <td class="details-label">Date</td>
+              <td class="details-value">{{formatDate slotStart "EEEE, MMMM d, yyyy"}}</td>
+            </tr>
+            <tr>
+              <td class="details-label">Time</td>
+              <td class="details-value">{{formatDate slotStart "h:mm a"}}</td>
+            </tr>
+            <tr>
+              <td class="details-label">Party Size</td>
+              <td class="details-value">{{partySize}} {{pluralize partySize "guest" "guests"}}</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Action Buttons - AC3: Manage and Cancel links -->
+        <div class="btn-container">
+          <a href="{{manageUrl}}" class="btn-primary" target="_blank">View Reservation</a>
+          <a href="{{cancelUrl}}" class="btn-secondary" target="_blank">Cancel Reservation</a>
+        </div>
+
+        <!-- Contact Information - AC3: Restaurant contact -->
+        {{#if restaurantPhone}}
+        <div class="contact-section">
+          <p class="contact-title">Questions about your reservation?</p>
+          <p class="contact-text">
+            Contact {{restaurantName}} at {{restaurantPhone}}
+          </p>
+        </div>
+        {{/if}}
+      </div>
+
+      <!-- Footer - AC3: Unsubscribe Compliance -->
+      <div class="email-footer">
+        <p class="footer-text">
+          You received this reminder because you have an upcoming reservation.
+        </p>
+
+        <!-- AC3: Unsubscribe link and notification preferences -->
+        <div class="footer-links">
+          <a href="{{unsubscribeUrl}}">Unsubscribe from reminders</a>
+          <span style="color: #d1d5db;">|</span>
+          <a href="{{preferencesUrl}}">Notification Preferences</a>
+        </div>
+
+        <!-- Physical mailing address (CAN-SPAM compliance) -->
+        <p class="company-address">{{companyAddress}}</p>
+
+        <p class="footer-text" style="margin-top: 16px;">
+          &copy; {{currentYear}} Restaurant Reservations. All rights reserved.
+        </p>
+      </div>
+
+    </div>
+    <!--[if mso | IE]>
+    </td>
+    </tr>
+    </table>
+    <![endif]-->
+  </center>
+</body>
+</html>

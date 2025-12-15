@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand Colors (from UX spec) */
+    --brand-primary: 24 91% 46%;        /* #E85D04 - Warm orange */
+    --brand-secondary: 343 82% 15%;     /* #370617 - Deep burgundy */
+    --brand-accent: 33 93% 49%;         /* #F48C06 - Bright amber */
+
+    /* Semantic Colors */
+    --success: 160 84% 39%;             /* #10B981 - Green */
+    --warning: 38 92% 50%;              /* #F59E0B - Amber */
+    --error: 0 84% 60%;                 /* #EF4444 - Red */
+    --info: 217 91% 60%;                /* #3B82F6 - Blue */
+
+    /* Neutral Gray Colors (from UX spec) */
+    --gray-50: 0 0% 98%;                /* #FAFAFA - Backgrounds */
+    --gray-100: 240 5% 96%;             /* #F4F4F5 - Card backgrounds */
+    --gray-200: 240 6% 90%;             /* #E4E4E7 - Borders, dividers */
+    --gray-500: 240 4% 46%;             /* #71717A - Secondary text */
+    --gray-900: 240 10% 4%;             /* #18181B - Primary text */
+
+    /* Consumer Theme (default) - Warm, inviting */
+    --background: 30 100% 99%;          /* #FFFBF5 - Warm white */
+    --foreground: 240 10% 4%;           /* #18181B - Primary text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 4%;
+
+    --primary: 24 91% 46%;              /* Brand primary */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+
+    --accent: 33 93% 49%;               /* Brand accent */
+    --accent-foreground: 240 6% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 24 91% 46%;
+
+    --radius: 0.5rem;
+
+    /* Chart colors */
+    --chart-1: 24 91% 46%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 217 91% 60%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 343 82% 35%;
+  }
+
+  /* Dark mode */
+  .dark {
+    --background: 240 10% 4%;           /* Dark background */
+    --foreground: 0 0% 98%;             /* Light text */
+
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 24 91% 50%;              /* Slightly lighter orange for dark */
+    --primary-foreground: 240 10% 4%;
+
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 33 93% 55%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 24 91% 50%;
+
+    /* Dark mode gray overrides */
+    --gray-50: 240 10% 8%;
+    --gray-100: 240 6% 12%;
+    --gray-200: 240 4% 16%;
+    --gray-500: 240 5% 55%;
+    --gray-900: 0 0% 98%;
+  }
+
+  /* Dashboard Theme - Professional, clear (for restaurant hosts) */
+  .theme-dashboard {
+    --background: 210 40% 98%;          /* #F8FAFC - Cool gray */
+    --foreground: 222 47% 11%;          /* Dark blue-gray text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 168 80% 32%;             /* #0D9488 - Teal */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 168 80% 40%;              /* Lighter teal for accents */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 168 80% 32%;
+  }
+
+  /* Admin Theme - Systematic, focused (for administrators) */
+  .theme-admin {
+    --background: 240 5% 96%;           /* #F4F4F5 - Neutral */
+    --foreground: 240 10% 4%;           /* Dark text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 4%;
+
+    --primary: 239 84% 67%;             /* #4F46E5 - Indigo */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 92%;
+    --secondary-foreground: 240 6% 10%;
+
+    --muted: 240 5% 92%;
+    --muted-foreground: 240 4% 46%;
+
+    --accent: 239 84% 75%;              /* Lighter indigo for accents */
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 239 84% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}

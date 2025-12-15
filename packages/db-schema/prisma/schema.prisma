@@ -1,0 +1,463 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String    @id @default(uuid())
+  email           String    @unique
+  phone           String?
+  name            String
+  passwordHash    String?   @map("password_hash")
+  avatarUrl       String?   @map("avatar_url")
+  preferences     Json      @default("{}")
+  role            String?   @default("user")
+  twoFactorSecret String?   @map("two_factor_secret")
+  twoFactorEnabled Boolean  @default(false) @map("two_factor_enabled")
+  emailVerifiedAt DateTime? @map("email_verified_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  deletedAt       DateTime? @map("deleted_at")
+
+  refreshTokens RefreshToken[]
+  favorites     UserFavorite[]
+  reservations  Reservation[]
+  notifications Notification[]
+  staffRoles    RestaurantStaff[]
+  addedWaitlistEntries   WaitlistEntry[] @relation("waitlist_added_by")
+  notifiedWaitlistEntries WaitlistEntry[] @relation("waitlist_notified_by")
+  seatedWaitlistEntries   WaitlistEntry[] @relation("waitlist_seated_by")
+
+  // Audit and analytics relations
+  reservationAuditLogs ReservationAuditLog[]
+  seatingAnalytics     SeatingAnalytics[]
+  tableStatusChanges   TableStatusChange[]
+  authAuditLogs        AuthAuditLog[]
+
+  @@index([email])
+  @@map("users")
+}
+
+model RestaurantStaff {
+  id           String     @id @default(uuid())
+  userId       String     @map("user_id")
+  restaurantId String     @map("restaurant_id")
+  role         StaffRole  @default(staff)
+  isActive     Boolean    @default(true) @map("is_active")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, restaurantId])
+  @@index([userId])
+  @@index([restaurantId])
+  @@index([role])
+  @@map("restaurant_staff")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String   @map("user_id")
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@map("refresh_tokens")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Restaurant Discovery Models (Epic 3)
+// ═══════════════════════════════════════════════════════════════════════════
+
+model Restaurant {
+  id             String    @id @default(uuid())
+  name           String
+  slug           String    @unique
+  description    String
+  cuisine        String[]
+  priceRange     Int       @map("price_range") // 1-4 ($ to $$$$)
+  address        Json      // { street, city, state, postalCode, country }
+  latitude       Float
+  longitude      Float
+  timezone       String    @default("UTC")
+  phone          String?   // Restaurant contact phone (E.164 format)
+  email          String?   // Restaurant contact email
+  rating         Float     @default(0)
+  reviewCount    Int       @default(0) @map("review_count")
+  photos         String[]  @default([])
+  settings       Json      @default("{}") // { reservationLeadTime, maxPartySize, etc. }
+  operatingHours Json      @default("[]") @map("operating_hours") // Array of day schedules
+  status         String    @default("draft") // draft, pending, active, inactive, suspended
+  onboardingStep Int       @default(1) @map("onboarding_step") // Current onboarding wizard step (1-5)
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  deletedAt      DateTime? @map("deleted_at")
+
+  tables       Table[]
+  favoritedBy  UserFavorite[]
+  reservations Reservation[]
+  staff        RestaurantStaff[]
+  waitlistEntries WaitlistEntry[]
+
+  // Audit and analytics relations
+  reservationAuditLogs ReservationAuditLog[]
+  seatingAnalytics     SeatingAnalytics[]
+  tableStatusChanges   TableStatusChange[]
+
+  @@index([slug])
+  @@index([status])
+  @@index([cuisine], type: Gin)
+  @@index([rating])
+  @@index([latitude, longitude])
+  @@map("restaurants")
+}
+
+model Table {
+  id           String      @id @default(uuid())
+  restaurantId String      @map("restaurant_id")
+  name         String      // e.g., "Table 1", "Patio A"
+  capacity     Int
+  minCapacity  Int         @default(1) @map("min_capacity")
+  location     String?     // e.g., "Indoor", "Patio", "Bar"
+  status       TableStatus @default(available)
+  positionX    Float?      @map("position_x") // X coordinate for floor map (pixels)
+  positionY    Float?      @map("position_y") // Y coordinate for floor map (pixels)
+  isActive     Boolean     @default(true) @map("is_active")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+
+  restaurant   Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  reservations Reservation[]
+  seatingAnalytics SeatingAnalytics[]
+  statusChanges TableStatusChange[]
+
+  @@index([restaurantId])
+  @@index([capacity])
+  @@index([status])
+  @@index([positionX, positionY])
+  @@map("tables")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// User Favorites Model (Story 3.8)
+// ═══════════════════════════════════════════════════════════════════════════
+
+model UserFavorite {
+  id           String   @id @default(uuid())
+  userId       String   @map("user_id")
+  restaurantId String   @map("restaurant_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, restaurantId])
+  @@index([userId])
+  @@index([restaurantId])
+  @@map("user_favorites")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Reservation Models (Epic 4)
+// ═══════════════════════════════════════════════════════════════════════════
+
+enum ReservationStatus {
+  pending
+  confirmed
+  seated
+  completed
+  cancelled
+  no_show
+}
+
+enum TableStatus {
+  available
+  occupied
+  reserved
+  out_of_service
+}
+
+enum ReservationSource {
+  web
+  phone
+  walk_in
+  partner
+}
+
+enum StaffRole {
+  staff
+  manager
+  admin
+}
+
+model Reservation {
+  id               String            @id @default(uuid())
+  restaurantId     String            @map("restaurant_id")
+  tableId          String?           @map("table_id")
+  userId           String?           @map("user_id")
+  guestName        String            @map("guest_name")
+  guestEmail       String            @map("guest_email")
+  guestPhone       String            @map("guest_phone")
+  partySize        Int               @map("party_size")
+  slotStart        DateTime          @map("slot_start")
+  slotEnd          DateTime          @map("slot_end")
+  status           ReservationStatus @default(pending)
+  specialRequests  String?           @map("special_requests")
+  source           ReservationSource @default(web)
+  confirmationCode String            @unique @map("confirmation_code")
+  notes            String?
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+  cancelledAt      DateTime?         @map("cancelled_at")
+  cancelReason     String?           @map("cancel_reason")
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  table      Table?     @relation(fields: [tableId], references: [id], onDelete: SetNull)
+  user       User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([restaurantId, slotStart])
+  @@index([userId])
+  @@index([status])
+  @@index([confirmationCode])
+  @@index([guestEmail])
+  @@map("reservations")
+
+  notifications   Notification[]
+  auditLogs       ReservationAuditLog[]
+  seatingAnalytics SeatingAnalytics[]
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Notification Models (Epic 5)
+// ═══════════════════════════════════════════════════════════════════════════
+
+enum NotificationType {
+  EMAIL_CONFIRMATION
+  SMS_CONFIRMATION
+  EMAIL_REMINDER
+  SMS_REMINDER
+  CANCELLATION
+  MODIFICATION // Story 6.1: Reservation update notifications
+}
+
+enum NotificationChannel {
+  EMAIL
+  SMS
+  PUSH
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  DELIVERED
+  FAILED
+  BOUNCED
+}
+
+model Notification {
+  id                String              @id @default(uuid())
+  userId            String?             @map("user_id")
+  reservationId     String              @map("reservation_id")
+  type              NotificationType
+  channel           NotificationChannel
+  status            NotificationStatus  @default(PENDING)
+  recipient         String
+  content           Json
+  providerMessageId String?             @map("provider_message_id") // AC4: SendGrid/Twilio message ID for tracking
+  sentAt            DateTime?           @map("sent_at")
+  deliveredAt       DateTime?           @map("delivered_at")
+  errorMessage      String?             @map("error_message")
+  retryCount        Int                 @default(0) @map("retry_count")
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
+
+  user        User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+
+  @@index([reservationId])
+  @@index([userId])
+  @@index([status])
+  @@index([type])
+  @@map("notifications")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Audit Logging Models (Story 7.4, 8.1)
+// ═══════════════════════════════════════════════════════════════════════════
+
+enum ReservationStatusChangeAction {
+  CONFIRMED
+  REJECTED
+}
+
+model ReservationAuditLog {
+  id             String                        @id @default(uuid())
+  reservationId  String                        @map("reservation_id")
+  staffId        String                        @map("staff_id")
+  previousStatus ReservationStatus
+  newStatus      ReservationStatus
+  action         ReservationStatusChangeAction
+  reason         String?                       // Rejection reason
+  restaurantId   String                        @map("restaurant_id")
+  metadata       Json                          // Additional context (staff role, IP, etc.)
+  createdAt      DateTime                      @default(now()) @map("created_at")
+
+  // Relations
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  staff        User        @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@index([reservationId])
+  @@index([staffId])
+  @@index([restaurantId])
+  @@index([createdAt])
+  @@map("reservation_audit_logs")
+}
+
+enum AuthEventType {
+  LOGIN_SUCCESS
+  LOGIN_FAILED
+  LOGOUT
+  TOKEN_REFRESH
+  PASSWORD_RESET_REQUEST
+  PASSWORD_RESET_SUCCESS
+  EMAIL_VERIFICATION
+  ADMIN_ACCESS_ATTEMPT
+}
+
+model AuthAuditLog {
+  id            String        @id @default(uuid())
+  userId        String?       @map("user_id") // Nullable for failed login attempts
+  email         String        // Email used in attempt (always available)
+  eventType     AuthEventType @map("event_type")
+  success       Boolean       // Whether the operation succeeded
+  ipAddress     String?       @map("ip_address")
+  userAgent     String?       @map("user_agent")
+  reason        String?       // Failure reason or additional context
+  metadata      Json          @default("{}") // Additional context (device info, etc.)
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([email])
+  @@index([eventType])
+  @@index([createdAt])
+  @@index([success])
+  @@map("auth_audit_logs")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Seating Analytics Models (Story 7.5)
+// ═══════════════════════════════════════════════════════════════════════════
+
+model SeatingAnalytics {
+  id                   String   @id @default(uuid())
+  reservationId        String   @map("reservation_id")
+  restaurantId         String   @map("restaurant_id")
+  staffId              String   @map("staff_id")
+  tableId              String?  @map("table_id")
+  partySize            Int      @map("party_size")
+  confirmedAt          DateTime? @map("confirmed_at")
+  seatedAt             DateTime @map("seated_at")
+  seatingDelayMinutes  Int?     @map("seating_delay_minutes")
+  createdAt            DateTime @default(now()) @map("created_at")
+
+  // Relations
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Cascade)
+  restaurant  Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  staff       User        @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  table       Table?      @relation(fields: [tableId], references: [id], onDelete: SetNull)
+
+  @@index([reservationId])
+  @@index([restaurantId])
+  @@index([staffId])
+  @@index([tableId])
+  @@index([seatedAt])
+  @@map("seating_analytics")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Table Status Audit Models (Story 7.7)
+// ═══════════════════════════════════════════════════════════════════════════
+
+model TableStatusChange {
+  id             String      @id @default(uuid())
+  tableId        String      @map("table_id")
+  restaurantId   String      @map("restaurant_id")
+  staffId        String      @map("staff_id")
+  previousStatus TableStatus
+  newStatus      TableStatus
+  reason         String?     // Optional reason for status change
+  createdAt      DateTime    @default(now()) @map("created_at")
+
+  // Relations
+  table       Table      @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  restaurant  Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  staff       User       @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@index([tableId])
+  @@index([restaurantId])
+  @@index([staffId])
+  @@index([createdAt])
+  @@map("table_status_changes")
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Waitlist Models (Story 7.9)
+// ═══════════════════════════════════════════════════════════════════════════
+
+enum WaitlistStatus {
+  waiting     @map("waiting")
+  notified    @map("notified")
+  seated      @map("seated")
+  left        @map("left")
+}
+
+model WaitlistEntry {
+  id                    String          @id @default(uuid())
+  restaurantId          String          @map("restaurant_id")
+  guestName             String          @db.VarChar(100)
+  partySize             Int
+  phoneNumber           String?         @db.VarChar(20)
+  email                 String?         @db.VarChar(255)
+  addedAt               DateTime        @default(now()) @map("added_at")
+  estimatedWaitMinutes  Int             @default(0) @map("estimated_wait_minutes")
+  position              Int
+  status                WaitlistStatus  @default(waiting)
+  notifiedAt            DateTime?       @map("notified_at")
+  seatedAt              DateTime?       @map("seated_at")
+  leftAt                DateTime?       @map("left_at")
+  notes                 String?         @db.Text
+  createdAt             DateTime        @default(now()) @map("created_at")
+  updatedAt             DateTime        @updatedAt @map("updated_at")
+
+  // Relations
+  restaurant            Restaurant      @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  addedBy               User?           @relation("waitlist_added_by", fields: [addedById], references: [id], onDelete: SetNull)
+  addedById             String?         @map("added_by_id")
+  notifiedBy            User?           @relation("waitlist_notified_by", fields: [notifiedById], references: [id], onDelete: SetNull)
+  notifiedById          String?         @map("notified_by_id")
+  seatedBy              User?           @relation("waitlist_seated_by", fields: [seatedById], references: [id], onDelete: SetNull)
+  seatedById            String?         @map("seated_by_id")
+
+  @@index([restaurantId])
+  @@index([status])
+  @@index([position])
+  @@index([addedAt])
+  @@index([estimatedWaitMinutes])
+  @@map("waitlist_entries")
+}

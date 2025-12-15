@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-service-config
+  namespace: restaurant-reservation
+  labels:
+    app.kubernetes.io/name: auth-service
+    app.kubernetes.io/component: backend
+    app.kubernetes.io/part-of: restaurant-platform
+data:
+  NODE_ENV: 'production'
+  PORT: '3001'
+  # Database (host configured per environment)
+  DATABASE_HOST: 'postgres'
+  DATABASE_PORT: '5432'
+  DATABASE_NAME: 'restaurant'
+  # Redis (host configured per environment)
+  REDIS_HOST: 'redis'
+  REDIS_PORT: '6379'
+  REDIS_KEY_PREFIX: 'prod:'
+  # Kafka (host configured per environment)
+  KAFKA_BROKERS: 'kafka:9092'
+  KAFKA_CLIENT_ID: 'auth-service'
+  # JWT Configuration
+  JWT_EXPIRATION: '15m'
+  JWT_REFRESH_EXPIRATION: '7d'
+  # Logging
+  LOG_LEVEL: 'info'

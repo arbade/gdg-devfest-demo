@@ -1,0 +1,315 @@
+_format_version: "3.0"
+
+services:
+  # Auth Service
+  - name: auth-service
+    url: http://auth-service:3001
+    routes:
+      - name: auth-login
+        paths:
+          - /api/v1/auth/login
+        methods:
+          - POST
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 5
+              policy: local
+          - name: cors
+
+      - name: auth-admin-login
+        paths:
+          - /api/v1/auth/admin/login
+        methods:
+          - POST
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 5
+              policy: local
+          - name: cors
+
+      - name: auth-refresh
+        paths:
+          - /api/v1/auth/refresh
+        methods:
+          - POST
+        plugins:
+          - name: cors
+
+      - name: auth-logout
+        paths:
+          - /api/v1/auth/logout
+        methods:
+          - POST
+        plugins:
+          - name: cors
+
+      - name: auth-me
+        paths:
+          - /api/v1/auth/me
+        methods:
+          - GET
+        plugins:
+          - name: jwt
+            config:
+              key_claim_name: "sub"
+              secret_is_base64: false
+          - name: cors
+
+      - name: auth-register
+        paths:
+          - /api/v1/auth/register
+        methods:
+          - POST
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 3
+              policy: local
+          - name: cors
+
+      - name: auth-forgot-password
+        paths:
+          - /api/v1/auth/forgot-password
+        methods:
+          - POST
+        plugins:
+          - name: rate-limiting
+            config:
+              minute: 3
+              policy: local
+          - name: cors
+
+      - name: auth-reset-password
+        paths:
+          - /api/v1/auth/reset-password
+        methods:
+          - POST
+        plugins:
+          - name: cors
+
+      - name: auth-verify-email
+        paths:
+          - /api/v1/auth/verify-email
+        methods:
+          - POST
+        plugins:
+          - name: cors
+
+      - name: auth-guest-token
+        paths:
+          - /api/v1/auth/guest/token
+        methods:
+          - POST
+        plugins:
+          - name: cors
+
+      - name: auth-guest-validate
+        paths:
+          - /api/v1/auth/guest/validate
+        methods:
+          - GET
+        plugins:
+          - name: cors
+
+  # User Service
+  - name: user-service
+    url: http://user-service:3002
+    routes:
+      - name: user-profile
+        paths:
+          - /api/v1/users
+        methods:
+          - GET
+          - PUT
+        plugins:
+          - name: jwt
+            config:
+              key_claim_name: "sub"
+              secret_is_base64: false
+          - name: cors
+
+  # Restaurant Service
+  - name: restaurant-service
+    url: http://restaurant-service:3003
+    routes:
+      - name: restaurants
+        paths:
+          - /api/v1/restaurants
+        methods:
+          - GET
+          - POST
+        plugins:
+          - name: jwt
+            config:
+              key_claim_name: "sub"
+              secret_is_base64: false
+          - name: cors
+
+      - name: restaurant-admin
+        paths:
+          - /api/v1/admin/restaurants
+        methods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+        plugins:
+          - name: admin-rbac
+            config:
+              required_roles: ["admin", "super_admin"]
+              allow_super_admin: true
+          - name: cors
+
+      - name: admin-users
+        paths:
+          - /api/v1/admin/users
+        methods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+        plugins:
+          - name: admin-rbac
+            config:
+              required_roles: ["admin", "super_admin"]
+              allow_super_admin: true
+          - name: cors
+
+      - name: admin-reservations
+        paths:
+          - /api/v1/admin/reservations
+        methods:
+          - GET
+          - PUT
+          - DELETE
+        plugins:
+          - name: admin-rbac
+            config:
+              required_roles: ["admin", "super_admin"]
+              allow_super_admin: true
+          - name: cors
+
+  # Reservation Service
+  - name: reservation-service
+    url: http://reservation-service:3004
+    routes:
+      - name: reservations
+        paths:
+          - /api/v1/reservations
+        methods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+        plugins:
+          - name: jwt
+            config:
+              key_claim_name: "sub"
+              secret_is_base64: false
+          - name: cors
+
+  # Availability Service
+  - name: availability-service
+    url: http://availability-service:3005
+    routes:
+      - name: availability
+        paths:
+          - /api/v1/availability
+        methods:
+          - GET
+        plugins:
+          - name: cors
+
+  # Notification Service
+  - name: notification-service
+    url: http://notification-service:3006
+    routes:
+      - name: notifications
+        paths:
+          - /api/v1/notifications
+        methods:
+          - GET
+          - POST
+        plugins:
+          - name: jwt
+            config:
+              key_claim_name: "sub"
+              secret_is_base64: false
+          - name: cors
+
+  # WebSocket Service
+  - name: websocket-service
+    url: http://websocket-service:3007
+    routes:
+      - name: websocket
+        paths:
+          - /ws
+        methods:
+          - GET
+        plugins:
+          - name: websocket
+
+# Admin Portal Routes (AC2)
+  - name: admin-portal-auth
+    url: http://web:3000/admin
+    routes:
+      - name: admin-login-page
+        paths:
+          - /admin$
+          - /admin/login
+        methods:
+          - GET
+        plugins:
+          - name: cors
+
+      - name: admin-portal-api
+        paths:
+          - /api/admin
+        methods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+        plugins:
+          - name: admin-rbac
+            config:
+              required_roles: ["admin", "super_admin"]
+              allow_super_admin: true
+          - name: cors
+
+consumers:
+  - username: admin-consumer
+    custom_id: admin-user
+    tags:
+      - admin
+
+plugins:
+  - name: cors
+    config:
+      origins:
+        - http://localhost:3000
+        - http://localhost:3001
+      methods:
+        - GET
+        - POST
+        - PUT
+        - DELETE
+        - OPTIONS
+      headers:
+        - Accept
+        - Accept-Version
+        - Content-Length
+        - Content-MD5
+        - Content-Type
+        - Date
+        - X-Auth-Token
+        - Authorization
+        - X-Forwarded-For
+      credentials: true
+
+  - name: rate-limiting
+    config:
+      minute: 5
+      policy: local

@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: restaurant-ingress
+spec:
+  tls:
+    - hosts:
+        - api.restaurant.staging
+      secretName: restaurant-tls-staging
+  rules:
+    - host: api.restaurant.staging
+      http:
+        paths:
+          - path: /api/v1/auth
+            pathType: Prefix
+            backend:
+              service:
+                name: auth-service
+                port:
+                  number: 3001

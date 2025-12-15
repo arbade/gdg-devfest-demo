@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+metadata:
+  name: restaurant-reservation-prod
+
+namespace: restaurant-prod
+
+resources:
+  - ../../base
+
+labels:
+  - includeSelectors: false
+    pairs:
+      environment: prod
+
+patches:
+  - path: patches/deployment-patch.yaml
+  - path: patches/configmap-patch.yaml
+  - path: patches/hpa-patch.yaml
+  - path: patches/ingress-patch.yaml
+  - path: patches/resource-quota-patch.yaml
